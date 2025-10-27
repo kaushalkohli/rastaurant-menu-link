@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cuisine - Fine Dining</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem 0;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23654321" width="1200" height="600"/><circle fill="%23543210" cx="200" cy="150" r="80" opacity="0.3"/><circle fill="%23765432" cx="800" cy="400" r="120" opacity="0.3"/><circle fill="%23876543" cx="1000" cy="200" r="60" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #fff;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        .menu-category {
+            margin-bottom: 4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .menu-item p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a1a1a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        footer h3 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: #ccc;
+            margin: 0.5rem 0;
+        }
+
+        .hours {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>LA CUISINE</h1>
+        <p>Experience Fine Dining at Its Best</p>
+    </header>
+
+    <nav>
+        <a href="#appetizers">Appetizers</a>
+        <a href="#mains">Main Courses</a>
+        <a href="#desserts">Desserts</a>
+        <a href="#drinks">Drinks</a>
+    </nav>
+
+    <div class="hero">
+        <h2>Welcome to La Cuisine</h2>
+        <p>Where culinary artistry meets exceptional flavors. Join us for an unforgettable dining experience.</p>
+    </div>
+
+    <div class="container">
+        <section id="appetizers" class="menu-category">
+            <h2 class="section-title">Appetizers</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Bruschetta Trio</h3>
+                        <span class="price">$12</span>
+                    </div>
+                    <p>Three varieties of toasted artisan bread topped with fresh tomatoes, basil pesto, and olive
+                        tapenade.</p>
+                    <span class="badge">VEGETARIAN</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Crispy Calamari</h3>
+                        <span class="price">$15</span>
+                    </div>
+                    <p>Lightly fried squid rings served with lemon aioli and marinara sauce.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>French Onion Soup</h3>
+                        <span class="price">$10</span>
+                    </div>
+                    <p>Classic caramelized onion soup topped with Gruyère cheese and croutons.</p>
+                    <span class="badge">CHEF'S SPECIAL</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="mains" class="menu-category">
+            <h2 class="section-title">Main Courses</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Filet Mignon</h3>
+                        <span class="price">$42</span>
+                    </div>
+                    <p>8oz tender beef filet with red wine reduction, served with garlic mashed potatoes and seasonal
+                        vegetables.</p>
+                    <span class="badge">SIGNATURE DISH</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Pan-Seared Salmon</h3>
+                        <span class="price">$32</span>
+                    </div>
+                    <p>Fresh Atlantic salmon with lemon butter sauce, asparagus, and wild rice pilaf.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Mushroom Risotto</h3>
+                        <span class="price">$26</span>
+                    </div>
+                    <p>Creamy Arborio rice with mixed mushrooms, truffle oil, and Parmesan cheese.</p>
+                    <span class="badge">VEGETARIAN</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Chicken Piccata</h3>
+                        <span class="price">$28</span>
+                    </div>
+                    <p>Tender chicken breast in lemon-caper sauce, served with angel hair pasta.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Lobster Linguine</h3>
+                        <span class="price">$38</span>
+                    </div>
+                    <p>Fresh lobster meat tossed with linguine in a white wine garlic butter sauce.</p>
+                    <span class="badge">CHEF'S SPECIAL</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Lamb Chops</h3>
+                        <span class="price">$45</span>
+                    </div>
+                    <p>Herb-crusted lamb chops with mint jelly, roasted potatoes, and grilled vegetables.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="desserts" class="menu-category">
+            <h2 class="section-title">Desserts</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Crème Brûlée</h3>
+                        <span class="price">$9</span>
+                    </div>
+                    <p>Classic French custard with a caramelized sugar crust and fresh berries.</p>
+                    <span class="badge">SIGNATURE DISH</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Chocolate Lava Cake</h3>
+                        <span class="price">$10</span>
+                    </div>
+                    <p>Warm chocolate cake with a molten center, served with vanilla ice cream.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Tiramisu</h3>
+                        <span class="price">$8</span>
+                    </div>
+                    <p>Traditional Italian dessert with espresso-soaked ladyfingers and mascarpone cream.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="drinks" class="menu-category">
+            <h2 class="section-title">Drinks</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>House Wine</h3>
+                        <span class="price">$8</span>
+                    </div>
+                    <p>Red, White, or Rosé - Ask your server for today's selection.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Signature Cocktail</h3>
+                        <span class="price">$12</span>
+                    </div>
+                    <p>Our bartender's special creation - changes seasonally.</p>
+                    <span class="badge">CHEF'S SPECIAL</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3>Fresh Juices</h3>
+                        <span class="price">$5</span>
+                    </div>
+                    <p>Orange, Apple, Cranberry, or Pineapple.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h3>Visit Us</h3>
+        <p>123 Gourmet Street, Food District</p>
+        <p>Phone: (555) 123-4567</p>
+        <p>Email: info@lacuisine.com</p>
+
+        <div class="hours">
+            <p><strong>Opening Hours</strong></p>
+            <p>Monday - Friday: 11:00 AM - 10:00 PM</p>
+            <p>Saturday - Sunday: 10:00 AM - 11:00 PM</p>
+        </div>
+    </footer>
+</body>
+
+</html>
